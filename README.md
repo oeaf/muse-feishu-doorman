@@ -1,10 +1,6 @@
 # Muse Feishu Doorman（飞书门童 + 定时敲门 + 多账号自动审批）
 
-运行在**任意一台稳定在线的外部电脑或服务器**（Linux 服务器 / macOS / 家用小主机等）上的纯 Node.js 总控服务，用来管理一个或多个 Muse.ai 沙箱账号，彻底解决沙箱空闲休眠失联与外联审批卡住的问题。
-
-> **完整双端方案（互链）**
-> - **沙箱内（每个 Muse 账号各装一次）**：[`oeaf/feishu-bridge-keepalive`](https://github.com/oeaf/feishu-bridge-keepalive) —— 飞书对话桥 + 三层零 Token 自愈保活
-> - **外部总控端（本仓库，一台外部机器管 N 个 Muse）**：[`oeaf/muse-feishu-doorman`](https://github.com/oeaf/muse-feishu-doorman) —— 飞书门童按需敲门 + 每 30 分钟定时敲门双保险 + 24 小时外联自动审批
+运行在**任意一台稳定在线的外部电脑或服务器**（Linux 服务器 / macOS / 家用小主机等）上的纯 Node.js 总控服务，用来管理一个或多个 Muse.ai 沙箱账号，解决沙箱空闲休眠失联与外联审批卡住的问题。
 
 ---
 
@@ -22,7 +18,7 @@
                     ↓（飞书长连接 WSClient，0 Token）
               外部宿主机（Linux / macOS / 任意常开电脑）
                     ├── POST https://muse.ai/api/hatch/vm/wake（纯 HTTP，零浏览器）
-                    └── ~20s 后沙箱醒来 → 沙箱内 feishu-bridge-keepalive 拉起飞书桥并补收消息
+                    └── ~20s 后沙箱醒来 → 沙箱内飞书桥自动恢复并补收消息
 ```
 
 ---
