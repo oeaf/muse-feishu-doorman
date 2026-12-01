@@ -1,0 +1,22 @@
+{
+  "feishu": {
+    "appId": "cli_YOUR_FEISHU_APP_ID",
+    "appSecret": "YOUR_FEISHU_APP_SECRET"
+  },
+  "museProxy": "",
+  "museGuardianDir": "~/muse-guardian",
+  "periodicWakeMinutes": 30,
+  "wakeOnStart": false,
+  "accounts": [
+    {
+      "id": "account1",
+      "aliases": ["1号", "account1"],
+      "autoWake": true
+    },
+    {
+      "id": "account2",
+      "aliases": ["2号", "account2"],
+      "autoWake": true
+    }
+  ]
+}

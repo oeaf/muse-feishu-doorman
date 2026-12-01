@@ -1,0 +1,16 @@
+[Unit]
+Description=Muse Auto-Approve Guardian (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+# Optional: uncomment if your server IP needs a proxy to reach muse.ai
+# Environment=MUSE_PROXY=http://127.0.0.1:PORT
+ExecStart=/bin/bash /home/YOUR_USER/muse-guardian/doorman/scripts/run-account.sh %i
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
