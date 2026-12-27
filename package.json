@@ -1,14 +1,18 @@
 {
   "name": "muse-feishu-doorman",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "External Feishu doorman bot + periodic pure-HTTP wake + multi-account auto-approve controller for Muse.ai sandboxes",
+  "description": "Muse.ai multi-account Feishu/WeChat doorman, direct chat & media relay, Web OTP console, periodic pure-HTTP wake, and auto-approve controller",
   "main": "doorman.mjs",
   "scripts": {
     "start": "node doorman.mjs",
     "wake-once": "node doorman.mjs --wake-once",
-    "status": "node doorman.mjs --status"
+    "status": "node doorman.mjs --status",
+    "wx-start": "node wx-doorman.mjs",
+    "wx-login": "node scripts/wx-login.mjs",
+    "panel": "node panel/panel.mjs",
+    "self-test": "node doorman.mjs --self-test && node muse-chat.cjs --self-test && node wx-doorman.mjs --self-test && node adapters/weixin-ilink.mjs --self-test"
   },
   "engines": {
     "node": ">=20.0.0"

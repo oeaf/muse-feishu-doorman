@@ -1,0 +1,19 @@
+[Unit]
+Description=Muse Doorman Web Panel (HTTP OTP + Monitoring Console)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/muse-guardian/doorman/panel
+Environment=MUSE_GUARDIAN_DIR=/home/YOUR_USER/muse-guardian
+Environment=DOORMAN_DIR=/home/YOUR_USER/muse-guardian/doorman
+Environment=PANEL_HOST=127.0.0.1
+Environment=PANEL_PORT=8336
+ExecStart=/bin/bash /home/YOUR_USER/muse-guardian/doorman/panel/run-panel.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,9 +1,15 @@
 node_modules/
 config.json
+wx-config.json
+secrets/
 accounts/
 logs/
+tmp/
 repo/
 *.log
 *.ndjson
+*.bak*
+wx_qr_poll*.cjs
+*.png
 .env
 .DS_Store

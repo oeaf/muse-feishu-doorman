@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.muse.doorman.panel</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/YOUR_USER/muse-guardian/doorman/panel/run-panel.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MUSE_GUARDIAN_DIR</key>
+    <string>/Users/YOUR_USER/muse-guardian</string>
+    <key>LAUNCHD_LABEL_PREFIX</key>
+    <string>com.muse.doorman.</string>
+    <key>PANEL_HOST</key>
+    <string>127.0.0.1</string>
+    <key>PANEL_PORT</key>
+    <string>8336</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/YOUR_USER/muse-guardian/doorman/panel/logs/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/YOUR_USER/muse-guardian/doorman/panel/logs/stderr.log</string>
+</dict>
+</plist>

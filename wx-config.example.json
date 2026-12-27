@@ -1,0 +1,27 @@
+{
+  "museProxy": "",
+  "museGuardianDir": "~/muse-guardian",
+  "nodeBin": "",
+  "accounts": [
+    {
+      "id": "account1",
+      "aliases": ["1号", "account1"],
+      "autoWake": true
+    },
+    {
+      "id": "account2",
+      "aliases": ["2号", "account2"],
+      "autoWake": true
+    }
+  ],
+  "bots": [
+    {
+      "slot": "1号",
+      "name": "account1",
+      "mode": "user",
+      "bindAccount": "account1",
+      "tokenFile": "~/muse-guardian/doorman/secrets/wx-account1.json",
+      "allowedUserIds": []
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muse 门童控制台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-area">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-title">
+            <span>Muse 门童控制台</span>
+            <span id="hostBadge" class="chip chip-neutral">宿主机</span>
+          </div>
+          <div class="brand-sub">
+            <span id="doormanPill" class="status-inline">门童状态检测中...</span>
+            <span class="dot-sep">·</span>
+            <span id="proxyPill" class="status-inline">代理检测中...</span>
+            <span class="dot-sep">·</span>
+            <span id="refreshMeta" class="muted">等待刷新</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="auto-refresh-toggle" title="每 10 秒自动刷新状态">
+          <input type="checkbox" id="autoRefreshChk" checked />
+          <span>自动刷新</span>
+        </label>
+        <button class="btn btn-ghost" id="btnRefresh">刷新</button>
+        <button class="btn btn-ghost" id="btnDoormanLog">门童日志</button>
+        <button class="btn btn-ghost" id="btnWakeAll">全部唤醒</button>
+        <button class="btn btn-ghost" id="btnRestartDoorman">重启门童</button>
+        <button class="btn btn-primary" id="btnOpenAdd">+ 添加 Muse 账号</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">托管账号</div>
+        <div class="kpi-val" id="kpiTotal">-</div>
+        <div class="kpi-foot" id="kpiBots">飞书机器人 - 个</div>
+      </div>
+      <div class="kpi-card kpi-ok">
+        <div class="kpi-label">正常运行</div>
+        <div class="kpi-val" id="kpiOk">-</div>
+        <div class="kpi-foot">守护心跳 + 会话有效</div>
+      </div>
+      <div class="kpi-card kpi-warn">
+        <div class="kpi-label">异常 / 待醒</div>
+        <div class="kpi-val" id="kpiWarn">-</div>
+        <div class="kpi-foot">心跳超时或会话缺失</div>
+      </div>
+      <div class="kpi-card kpi-bad">
+        <div class="kpi-label">登录熔断</div>
+        <div class="kpi-val" id="kpiBlocked">-</div>
+        <div class="kpi-foot">需点「验证码重登」恢复</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">定时保醒</div>
+        <div class="kpi-val" id="kpiCycle">-</div>
+        <div class="kpi-foot" id="kpiLastEvent">最近事件：-</div>
+      </div>
+    </section>
+
+    <main class="main-section">
+      <div class="section-head">
+        <h2>账号运行状态</h2>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab active" data-filter="all">全部</button>
+          <button class="tab" data-filter="ok">正常</button>
+          <button class="tab" data-filter="issue">异常 / 熔断</button>
+        </div>
+      </div>
+      <div id="accountGrid" class="account-grid">
+        <div class="empty-box">正在加载门童状态...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Relogin Modal -->
+  <div id="otpModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">添加 Muse 账号到门童</h3>
+          <p id="modalDesc" class="muted">纯 HTTP 邮箱验证码登录，无需打开浏览器，验证通过后自动接入守护与门童</p>
+        </div>
+        <button class="icon-btn" id="btnCloseModal" aria-label="关闭">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="addOnlyFields" class="form-row-2">
+          <div class="field">
+            <label for="inpAlias">编号 / 别名（飞书指令用）</label>
+            <input id="inpAlias" type="text" placeholder="例如：2号 或 2号, 备用" />
+          </div>
+          <div class="field">
+            <label for="inpAccountId">账号目录 ID（英文/数字）</label>
+            <input id="inpAccountId" type="text" placeholder="留空自动按邮箱前缀生成" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inpEmail">Muse 账号邮箱</label>
+          <div class="inline-input">
+            <input id="inpEmail" type="email" placeholder="name@example.com" autocomplete="off" />
+            <button class="btn btn-secondary" id="btnSendOtp">发送验证码</button>
+          </div>
+          <div id="otpSendHint" class="field-hint"></div>
+        </div>
+
+        <div class="field">
+          <label for="inpCode">6 位邮箱验证码</label>
+          <input id="inpCode" type="text" inputmode="numeric" maxlength="6" placeholder="输入邮箱收到的 6 位数字验证码" autocomplete="off" />
+        </div>
+
+        <div id="addOnlyOpts" class="checkbox-row">
+          <label><input type="checkbox" id="chkAutoWake" checked /> 开启定时敲门防休眠</label>
+          <label><input type="checkbox" id="chkEnableDaemon" checked /> 自动安装并启动外联审批守护</label>
+        </div>
+
+        <div id="modalResult" class="result-box hidden"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btnCancelModal">取消</button>
+        <button class="btn btn-primary" id="btnConfirmOtp" disabled>验证并加入门童</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log Drawer -->
+  <div id="logDrawer" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle">运行日志</h3>
+          <div id="drawerSub" class="muted mono">-</div>
+        </div>
+        <div class="drawer-tools">
+          <label class="auto-refresh-toggle">
+            <input type="checkbox" id="chkOnlyErrors" />
+            <span>仅看异常</span>
+          </label>
+          <button class="btn btn-ghost btn-sm" id="btnReloadLog">刷新日志</button>
+          <button class="icon-btn" id="btnCloseDrawer" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div id="drawerTabs" class="drawer-tabs"></div>
+      <div id="logList" class="log-list"></div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
